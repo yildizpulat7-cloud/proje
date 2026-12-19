@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrizNet | Kurumsal Kriz Yönetimi ve İletişim</title>
+  <!-- Kurumsal Yazı Tipleri (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Kurumsal Renk Paleti */
+      --bg-dark: #0f172a;      /* Ana Lacivert */
+      --bg-card: #1e293b;      /* İkincil Koyu Mavi */
+      --primary: #38bdf8;      /* Güven Mavisi (Vurgu) */
+      --accent: #ef4444;       /* Acil Durum Kırmızısı */
+      --success: #22c55e;      /* Çözüm Yeşili */
+      --text-main: #f8fafc;    /* Açık Metin */
+      --text-muted: #94a3b8;   /* İkincil Metin */
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo-text { font-family: 'Montserrat', sans-serif; }
+
+    /* Üst Menü */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .logo-text { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; }
+    .logo-text span { color: var(--primary); }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    /* Genel Bölüm Yapısı */
+    section { max-width: 1100px; margin: 0 auto; padding: 64px 24px; }
+    .section-title { font-size: 1.9rem; margin-bottom: 10px; color: var(--primary); }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 32px; max-width: 700px; }
+
+    /* 1. Ana Sayfa (Hero) */
+    .hero {
+      text-align: center;
+      padding: 90px 24px 70px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      max-width: 100%;
+    }
+    .hero h1 { font-size: 2.6rem; margin-bottom: 16px; }
+    .hero p.slogan { font-size: 1.25rem; color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+    .hero p.desc { max-width: 680px; margin: 0 auto 28px; color: var(--text-muted); }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #0f172a;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.9; }
+
+    /* Kart Gridleri */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { margin-bottom: 10px; font-size: 1.15rem; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Kurumsal Kimlik Kartı */
+    .color-swatch-row { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .swatch {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Canlı Kriz Masası Uygulaması */
+    .crisis-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .crisis-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .crisis-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      background: var(--bg-dark);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .crisis-item.Kritik { border-left-color: var(--accent); }
+    .crisis-item.Çözüldü { border-left-color: var(--success); }
+    .del-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* İletişim Formu */
+    .contact-form { display: flex; flex-direction: column; gap: 12px; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-2, .crisis-form { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .crisis-item { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST MENÜ -->
+  <header>
+    <div class="nav-container">
+      <a href="#anasayfa" class="logo">
+        <!-- Özel SVG Marka Logosu -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M18 7L27 12V18C27 23.5 23.1 27.6 18 29C12.9 27.6 9 23.5 9 18V12L18 7Z" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M18 13V19M18 23H18.01" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Kriz<span>Net</span></span>
+      </a>
+      <nav>
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#panel">Kriz Paneli</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. ANA SAYFA -->
+  <section id="anasayfa" class="hero">
+    <h1>KrizNet</h1>
+    <p class="slogan">"Kriz Anında Hız, İletişimde Güven."</p>
+    <p class="desc">
+      Kurumların ve markaların olağanüstü durumlarda doğru bilgiye hızla ulaşmasını,
+      ekip içi koordinasyonu sağlamasını ve itibarını korumasını sağlayan dijital kriz masası çözümü.
+    </p>
+    <a href="#panel" class="btn">Canlı Kriz Panelini Aç</a>
+  </section>
+
+  <!-- 2. HAKKIMIZDA VE KURUMSAL KİMLİK -->
+  <section id="hakkimizda">
+    <h2 class="section-title">Hakkımızda & Kurumsal Kimlik</h2>
+    <p class="section-subtitle">
+      KrizNet, kurumsal iletişim ve kriz yönetimi süreçlerini tek bir dijital merkezde toplamak amacıyla tasarlanmış yenilikçi bir yönetim markasıdır.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Marka Tanıtımı & Hedef Kitle</h3>
+        <p>
+          <strong>Kısa Tanıtım:</strong> KrizNet, beklenmedik kesintiler, iletişim krizleri ve saha operasyonlarında anlık takip ve şeffaf raporlama sunar.<br><br>
+          <strong>Hedef Kitle:</strong> Kurumsal şirketler, halkla ilişkiler/iletişim ekipleri, belediyeler, sivil toplum kuruluşları ve üniversite birimleri.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Görsel Dil & Tipografi</h3>
+        <p>
+          <strong>Görsel Dil:</strong> Sade, yüksek kontrastlı, koyu tema ağırlıklı, güven veren ve acil durumlarda gözü yormayan modern arayüz.<br><br>
+          <strong>Yazı Tipleri:</strong> Başlıklarda <em>Montserrat</em> (güçlü ve net), gövde metinlerinde <em>Inter</em> (kolay okunabilir).
+        </p>
+        <div class="color-swatch-row">
+          <span class="swatch" style="background:#0f172a; color:#fff;">#0F172A Lacivert</span>
+          <span class="swatch" style="background:#38bdf8; color:#0f172a;">#38BDF8 Güven Mavisi</span>
+          <span class="swatch" style="background:#ef4444; color:#fff;">#EF4444 Kriz Kırmızısı</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ÜRÜNLER VE HİZMETLER -->
+  <section id="hizmetler">
+    <h2 class="section-title">Ürünler ve Hizmetler</h2>
+    <p class="section-subtitle">Kurumunuzun ihtiyaçlarına göre yapılandırılmış kriz yönetimi çözümlerimiz.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Anlık Kriz Takibi</h3>
+        <p>Olayları öncelik seviyesine (Kritik, Orta, Düşük) göre sınıflandırın ve tek ekrandan izleyin.</p>
+      </div>
+      <div class="card">
+        <h3>Ekip Koordinasyonu</h3>
+        <p>Her krize sorumlu ekip veya kişi atayarak müdahale sürecini ve çözüm durumunu güncelleyin.</p>
+      </div>
+      <div class="card">
+        <h3>İletişim & Raporlama</h3>
+        <p>Kriz sonrası değerlendirme ve kurumsal iletişim kayıtlarını düzenli biçimde saklayın.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EKSTRA: CANLI KRİZ MASASI UYGULAMASI -->
+  <section id="panel">
+    <h2 class="section-title">Canlı Kriz Masası Paneli</h2>
+    <p class="section-subtitle">Yeni bir kriz kaydı ekleyebilir, durumunu güncelleyebilir veya silebilirsiniz. Veriler tarayıcınızda saklanır.</p>
+
+    <div class="crisis-panel">
+      <form id="crisisForm" class="crisis-form">
+        <input type="text" id="cTitle" placeholder="Kriz / Olay başlığı..." required />
+        <input type="text" id="cTeam" placeholder="Sorumlu ekip..." required />
+        <select id="cLevel">
+          <option value="Kritik">Kritik</option>
+          <option value="Orta" selected>Orta</option>
+          <option value="Düşük">Düşük</option>
+        </select>
+        <button type="submit" class="btn">Kayıt Ekle</button>
+      </form>
+      <div id="crisisList"></div>
+    </div>
+  </section>
+
+  <!-- 4. İLETİŞİM -->
+  <section id="iletisim">
+    <h2 class="section-title">İletişim</h2>
+    <p class="section-subtitle">KrizNet ekibiyle iletişime geçmek veya demo talep etmek için aşağıdaki formu kullanabilirsiniz.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>İletişim Bilgileri</h3>
+        <p>
+          <strong>E-posta:</strong> iletisim@kriznet.example<br><br>
+          <strong>Adres:</strong> Teknoloji Geliştirme Merkezi, No: 12<br><br>
+          <strong>Çalışma Saatleri:</strong> 7/24 Kriz Destek Hattı
+        </p>
+      </div>
+      <div class="card">
+        <form id="contactForm" class="contact-form">
+          <input type="text" placeholder="Adınız Soyadınız" required />
+          <input type="email" placeholder="E-posta Adresiniz" required />
+          <textarea rows="4" placeholder="Mesajınız..." required></textarea>
+          <button type="submit" class="btn">Gönder</button>
+        </form>
+        <p id="contactMsg" style="color: var(--success); margin-top: 10px; font-weight: 600;"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 KrizNet — Kurumsal Kriz Yönetimi ve İletişim Çözümleri
+  </footer>
+
+  <script>
+    // Kriz Paneli İşlevleri
+    const crisisForm = document.getElementById('crisisForm');
+    const crisisList = document.getElementById('crisisList');
+    let records = JSON.parse(localStorage.getItem('kriznet_records')) || [
+      { id: 1, title: 'Ana sunucu erişim kesintisi', team: 'Bilgi İşlem', level: 'Kritik', status: 'Müdahalede' },
+      { id: 2, title: 'Sosyal medya bilgi kirliliği takibi', team: 'Kurumsal İletişim', level: 'Orta', status: 'Açık' }
+    ];
+
+    function renderRecords() {
+      crisisList.innerHTML = records.map(r => `
+        <div class="crisis-item ${r.status === 'Çözüldü' ? 'Çözüldü' : r.level}">
+          <div>
+            <strong>${r.title}</strong><br>
+            <small style="color:#94a3b8;">Sorumlu: ${r.team} | Öncelik: ${r.level} | Durum: ${r.status}</small>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select onchange="updateStatus(${r.id}, this.value)" style="width:auto;">
+              <option value="Açık" ${r.status === 'Açık' ? 'selected' : ''}>Açık</option>
+              <option value="Müdahalede" ${r.status === 'Müdahalede' ? 'selected' : ''}>Müdahalede</option>
+              <option value="Çözüldü" ${r.status === 'Çözüldü' ? 'selected' : ''}>Çözüldü</option>
+            </select>
+            <button class="del-btn" onclick="deleteRecord(${r.id})">Sil</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    crisisForm.addEventListener('submit', e => {
+      e.preventDefault();
+      records.unshift({
+        id: Date.now(),
+        title: document.getElementById('cTitle').value.trim(),
+        team: document.getElementById('cTeam').value.trim(),
+        level: document.getElementById('cLevel').value,
+        status: 'Açık'
+      });
+      localStorage.setItem('kriznet_records', JSON.stringify(records));
+      renderRecords();
+      crisisForm.reset();
+    });
+
+    window.updateStatus = (id, status) => {
+      const item = records.find(r => r.id === id);
+      if (item) {
+        item.status = status;
+        localStorage.setItem('kriznet_records', JSON.stringify(records));
+        renderRecords();
+      }
+    };
+
+    window.deleteRecord = (id) => {
+      records = records.filter(r => r.id !== id);
+      localStorage.setItem('kriznet_records', JSON.stringify(records));
+      renderRecords();
+    };
+
+    // İletişim Formu Bildirimi
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('contactMsg').textContent = 'Mesajınız başarıyla alındı.';
+      e.target.reset();
+    });
+
+    renderRecords();
+  </script>
+</body>
+</html>
